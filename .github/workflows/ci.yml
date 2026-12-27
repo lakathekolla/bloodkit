@@ -36,6 +36,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: blood --version
       - run: ./bin/build-native.sh
+      - run: sh bin/test-native-abi.sh
       - run: composer install --no-interaction
       - run: BLOOD_REQUIRE_NATIVE=1 php -d ffi.enable=true tests/run.php
       - run: php -d ffi.enable=true examples/basic.php
