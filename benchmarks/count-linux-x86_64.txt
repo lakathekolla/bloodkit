@@ -1,0 +1,12 @@
+PHP 8.4.29 (cli) (built: Dec 17 2026 07:02:15) (NTS)
+blood 0.0.25 (store vintage #e480e909)
+Linux x86_64
+Median of 15 runs per case; packing excluded only for prepacked inputs.
+   1000 items | countAtLeast      | PHP    0.034 ms | FFI    0.037 ms | 0.90x
+   1000 items | countPackedInt32  | PHP    0.030 ms | FFI    0.002 ms | 17.82x
+  10000 items | countAtLeast      | PHP    0.365 ms | FFI    0.383 ms | 0.95x
+  10000 items | countPackedInt32  | PHP    0.325 ms | FFI    0.010 ms | 32.62x
+ 100000 items | countAtLeast      | PHP    3.779 ms | FFI    3.737 ms | 1.01x
+ 100000 items | countPackedInt32  | PHP    4.708 ms | FFI    0.353 ms | 13.35x
+1000000 items | countAtLeast      | PHP   35.036 ms | FFI   44.735 ms | 0.78x
+1000000 items | countPackedInt32  | PHP   55.359 ms | FFI    5.020 ms | 11.03x

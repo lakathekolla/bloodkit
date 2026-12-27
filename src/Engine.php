@@ -9,7 +9,7 @@ use LakruoneX\Blood\Drivers\PhpDriver;
 
 final class Engine
 {
-    private Driver $driver;
+    private FfiDriver|PhpDriver $driver;
     private ?string $fallbackReason = null;
     private bool $auto;
 
@@ -59,6 +59,37 @@ final class Engine
     /** Exact sum of signed int32 values >= minimum; accepts up to one million items. */
     public function sumAtLeast(array $values, int $minimum = -2147483648): int
     {
+        self::validateArray($values, $minimum);
+        // The initial array benchmark showed FFI conversion is slower. Auto
+        // keeps ordinary PHP arrays in PHP and accelerates packed buffers.
+        return ($this->auto ? new PhpDriver() : $this->driver)->sumAtLeast($values, $minimum);
+    }
+    /** Exact filtered sum of already-packed native-endian signed int32 values. */
+    public function sumPackedInt32(string $packed, int $minimum = -2147483648): int
+    {
+        self::validatePacked($packed, $minimum);
+        return $this->driver->sumPackedInt32($packed, $minimum);
+    }
+
+    /** Count signed int32 values >= minimum. */
+    public function countAtLeast(array $values, int $minimum = -2147483648): int
+    {
+        self::validateArray($values, $minimum);
+        return ($this->auto ? new PhpDriver() : $this->driver)->countAtLeast($values, $minimum);
+    }
+
+    /** Count values in a native-endian signed int32 buffer. */
+    public function countPackedInt32(string $packed, int $minimum = -2147483648): int
+    {
+        self::validatePacked($packed, $minimum);
+        if ($this->auto && $this->driver instanceof FfiDriver && !$this->driver->supportsCount()) {
+            return (new PhpDriver())->countPackedInt32($packed, $minimum);
+        }
+        return $this->driver->countPackedInt32($packed, $minimum);
+    }
+
+    private static function validateArray(array $values, int $minimum): void
+    {
         if (!array_is_list($values) || count($values) > 1_000_000 ||
             $minimum < -2147483648 || $minimum > 2147483647) {
             throw new \InvalidArgumentException('Expected a list of at most 1,000,000 int32s and an int32 minimum.');
@@ -68,18 +99,14 @@ final class Engine
                 throw new \InvalidArgumentException('Every value must be a signed int32 integer.');
             }
         }
-        // The initial array benchmark showed FFI conversion is slower. Auto
-        // keeps ordinary PHP arrays in PHP and accelerates packed buffers.
-        return ($this->auto ? new PhpDriver() : $this->driver)->sumAtLeast($values, $minimum);
     }
-    /** Exact filtered sum of already-packed native-endian signed int32 values. */
-    public function sumPackedInt32(string $packed, int $minimum = -2147483648): int
+
+    private static function validatePacked(string $packed, int $minimum): void
     {
         $bytes = strlen($packed);
         if ($bytes % 4 !== 0 || $bytes > 4_000_000 ||
             $minimum < -2147483648 || $minimum > 2147483647) {
             throw new \InvalidArgumentException('Expected at most 4,000,000 bytes of packed int32s and an int32 minimum.');
         }
-        return $this->driver->sumPackedInt32($packed, $minimum);
     }
 }

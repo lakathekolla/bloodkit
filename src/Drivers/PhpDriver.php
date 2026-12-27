@@ -25,4 +25,19 @@ final class PhpDriver implements Driver
         }
         return $sum;
     }
+
+    public function countPackedInt32(string $packed, int $minimum): int
+    {
+        if ($packed === '') return 0;
+        return $this->countAtLeast(array_values(unpack('l*', $packed)), $minimum);
+    }
+
+    public function countAtLeast(array $values, int $minimum): int
+    {
+        $count = 0;
+        foreach ($values as $value) {
+            if ($value >= $minimum) ++$count;
+        }
+        return $count;
+    }
 }

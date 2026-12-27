@@ -32,6 +32,7 @@ require 'vendor/autoload.php';
 $engine = new LakruoneX\Blood\Engine('auto');
 echo $engine->sumAtLeast([10, -3, 20, 7], 10); // 30
 echo $engine->sumPackedInt32(pack('l*', 10, -3, 20, 7), 10); // 30
+echo $engine->countAtLeast([10, -3, 20, 7], 10); // 2 (unreleased 0.2 source)
 ```
 
 Auto mode keeps normal PHP arrays in PHP and uses native FFI for already-packed buffers when available. The initial Linux benchmark found approximately 10.88x faster packed-buffer processing at 1 million items; array conversion made FFI slower (0.86x). See [benchmark methodology](docs/benchmarks.md) and raw measurements. These are not full-application speedups.

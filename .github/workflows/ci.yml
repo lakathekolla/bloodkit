@@ -41,3 +41,4 @@ jobs:
       - run: BLOOD_REQUIRE_NATIVE=1 php -d ffi.enable=true tests/run.php
       - run: php -d ffi.enable=true examples/basic.php
       - run: php -d ffi.enable=true benchmarks/run.php
+      - run: php -d ffi.enable=true benchmarks/count.php

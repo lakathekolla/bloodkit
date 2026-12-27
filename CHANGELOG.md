@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (0.2 work)
+- Add filtered signed int32 count for array and packed inputs, native and PHP.
+- Keep original ABI v1 sum compatible; auto count falls back when the count symbol is absent.
+- Add standalone C ABI tests, expanded fallback/validation/randomized tests and count benchmark.
+
 ## 0.1.0 (prototype; source only)
 - PHP engine with auto, php and ffi modes.
 - Signed int32 filtered sums for arrays and native-endian packed buffers.

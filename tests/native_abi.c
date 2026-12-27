@@ -22,6 +22,10 @@ int main(void) {
     expect(0, lx_blood_sum_at_least(values, 0, 0));
     expect(INT64_C(4294967294), lx_blood_sum_at_least(extremes, 4, 0));
     expect(-2, lx_blood_sum_at_least(extremes, 4, INT32_MIN));
-    puts("PASS: C ABI version, filtered sum, empty slice, signed boundaries, trap checks");
+    expect(2, lx_blood_count_at_least(values, 4, 3));
+    expect(0, lx_blood_count_at_least(values, 0, 0));
+    expect(2, lx_blood_count_at_least(extremes, 4, INT32_MAX));
+    expect(4, lx_blood_count_at_least(extremes, 4, INT32_MIN));
+    puts("PASS: C ABI version, filtered sum/count, empty slice, signed boundaries, trap checks");
     return EXIT_SUCCESS;
 }

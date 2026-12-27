@@ -1,5 +1,5 @@
 Package {
     name: "blood_core"
     version: "0.1.0"
-    ffi: Ffi { symbols: ["lx_blood_abi_version", "lx_blood_sum_at_least"] }
+    ffi: Ffi { symbols: ["lx_blood_abi_version", "lx_blood_sum_at_least", "lx_blood_count_at_least"] }
 }

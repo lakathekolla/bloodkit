@@ -33,3 +33,25 @@ test "large signed values" {
     assert sum_at_least([2147483647, 2147483647], 0) == 4294967294
     assert sum_at_least([-2147483648, -2147483648], -2147483648) == -4294967296
 }
+
+priv fn count_at_least(values: [i32], minimum: i32) -> i64 {
+    let result: i64 = 0
+    for value in values {
+        if value >= minimum {
+            result += 1
+        }
+    }
+    result
+}
+
+@export("lx_blood_count_at_least")
+pub fn ffi_count_at_least(values: [i32], minimum: i32) -> i64 {
+    count_at_least(values, minimum)
+}
+
+test "filtered count" {
+    assert count_at_least([-4, 0, 2, 7], 0) == 3
+    assert count_at_least([-4, 0, 2, 7], 8) == 0
+    assert count_at_least([], 0) == 0
+    assert count_at_least([-2147483648, 2147483647], 2147483647) == 1
+}
