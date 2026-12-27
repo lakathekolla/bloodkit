@@ -1,0 +1,14 @@
+PHP 8.4.29 (cli) (built: Dec 17 2026 07:02:15) (NTS)
+blood 0.0.25 (store vintage #e480e909)
+Linux x86_64
+Normal PHP arrays (including validation and FFI marshaling):
+   1000 items | PHP    0.033 ms | FFI    0.036 ms | 0.92x
+  10000 items | PHP    0.312 ms | FFI    0.329 ms | 0.95x
+ 100000 items | PHP    3.874 ms | FFI    4.010 ms | 0.97x
+1000000 items | PHP   35.507 ms | FFI   41.303 ms | 0.86x
+
+Already-packed signed int32 data (packing excluded for both drivers):
+   1000 items | PHP    0.027 ms | FFI    0.002 ms | 17.86x
+  10000 items | PHP    0.295 ms | FFI    0.010 ms | 29.69x
+ 100000 items | PHP    4.045 ms | FFI    0.356 ms | 11.35x
+1000000 items | PHP   54.583 ms | FFI    5.017 ms | 10.88x

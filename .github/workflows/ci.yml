@@ -1,0 +1,42 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - run: composer validate
+      - run: composer install --no-interaction
+      - run: php -d ffi.enable=false tests/run.php
+      - run: php examples/basic.php
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ffi
+          tools: composer
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Install pinned Blood
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/v0.0.25/tools/install/install.sh -o /tmp/install-blood.sh
+          bash /tmp/install-blood.sh --version 0.0.25
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: blood --version
+      - run: ./bin/build-native.sh
+      - run: composer install --no-interaction
+      - run: BLOOD_REQUIRE_NATIVE=1 php -d ffi.enable=true tests/run.php
+      - run: php -d ffi.enable=true examples/basic.php
+      - run: php -d ffi.enable=true benchmarks/run.php

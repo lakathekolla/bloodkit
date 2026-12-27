@@ -1,0 +1,44 @@
+{
+  "name": "lakruonex/blood-core",
+  "description": "Experimental native acceleration bridge for PHP and Laravel using Blood",
+  "type": "library",
+  "require": {
+    "php": "^8.2"
+  },
+  "suggest": {
+    "ext-ffi": "Enables the native Blood engine",
+    "illuminate/support": "Enables Laravel integration"
+  },
+  "autoload": {
+    "psr-4": {
+      "LakruoneX\\Blood\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "LakruoneX\\Blood\\Laravel\\BloodServiceProvider"
+      ],
+      "aliases": {
+        "Blood": "LakruoneX\\Blood\\Laravel\\Blood"
+      }
+    }
+  },
+  "scripts": {
+    "test": "@php tests/run.php",
+    "benchmark": "@php benchmarks/run.php"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/lakathekolla/bloodkit",
+  "keywords": [
+    "blood",
+    "laravel",
+    "php",
+    "ffi",
+    "native"
+  ],
+  "support": {
+    "issues": "https://github.com/lakathekolla/bloodkit/issues",
+    "source": "https://github.com/lakathekolla/bloodkit"
+  }
+}

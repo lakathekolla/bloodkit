@@ -1,0 +1,35 @@
+namespace blood_core
+
+@export("lx_blood_abi_version")
+pub fn abi_version() -> u32 {
+    1
+}
+
+priv fn sum_at_least(values: [i32], minimum: i32) -> i64 {
+    let result: i64 = 0
+    for value in values {
+        if value >= minimum {
+            result += value.to_i64()
+        }
+    }
+    result
+}
+
+@export("lx_blood_sum_at_least")
+pub fn ffi_sum_at_least(values: [i32], minimum: i32) -> i64 {
+    sum_at_least(values, minimum)
+}
+
+test "positive and negative values" {
+    assert sum_at_least([-4, 0, 2, 7], 0) == 9
+    assert sum_at_least([-4, 0, 2, 7], -4) == 5
+}
+
+test "empty input" {
+    assert sum_at_least([], 0) == 0
+}
+
+test "large signed values" {
+    assert sum_at_least([2147483647, 2147483647], 0) == 4294967294
+    assert sum_at_least([-2147483648, -2147483648], -2147483648) == -4294967296
+}
