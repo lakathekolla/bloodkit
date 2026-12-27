@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2 work)
+## 0.2.0-alpha.1 (experimental source)
 - Add filtered signed int32 count for array and packed inputs, native and PHP.
 - Keep original ABI v1 sum compatible; auto count falls back when the count symbol is absent.
 - Add standalone C ABI tests, expanded fallback/validation/randomized tests and count benchmark.
@@ -16,4 +16,4 @@
 - Native tests, PHP parity and validation tests, benchmark script and Linux measurements.
 - Public documentation, contribution guidance and upstream attribution.
 
-Not a stable release. Composer registry, npm, Laravel integration validation and cross-platform builds remain future work.
+Not a stable release. Composer registry, npm, cross-platform builds remain future work. Laravel 12/13 PHP mode and Laravel 12 FFI passed CI.
