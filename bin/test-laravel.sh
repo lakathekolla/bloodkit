@@ -11,7 +11,7 @@ composer create-project laravel/laravel "$tmp/app" "$version" --no-interaction -
 cd "$tmp/app"
 repo=$(php -r 'echo json_encode(["type"=>"path","url"=>$argv[1],"options"=>["versions"=>["lakruonex/blood-core"=>"dev-main"],"symlink"=>false]], JSON_THROW_ON_ERROR);' "$root")
 composer config repositories.bloodkit --json "$repo"
-composer require lakruonex/blood-core:dev-main --no-interaction --no-dev --no-scripts
+composer require lakruonex/blood-core:dev-main --no-interaction --update-no-dev --no-scripts
 php artisan package:discover --ansi
 php artisan vendor:publish --tag=blood-config --force --ansi
 php "$root/tests/laravel-integration.php"
