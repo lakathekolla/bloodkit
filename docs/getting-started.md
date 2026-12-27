@@ -22,7 +22,7 @@ composer require lakruonex/blood-core:@dev
 php artisan vendor:publish --tag=blood-config
 ```
 
-If Composer cannot infer the version, configure the path repository options.versions mapping for lakruonex/blood-core to 0.1.0. No Packagist release exists yet. Composer installation is validated locally. Laravel 12.78.0 and 13.49.0 PHP-mode integration passed via [CI run 9](https://github.com/lakathekolla/bloodkit/actions/runs/52178913342), including package discovery, facade alias, config publishing and cached config.
+If Composer cannot infer the version, configure the path repository options.versions mapping for lakruonex/blood-core to 0.2.0-alpha.1. No Packagist release exists yet. Composer installation is validated locally. Laravel 12.78.0 and 13.49.0 PHP-mode integration passed via [CI run 9](https://github.com/lakathekolla/bloodkit/actions/runs/52178913342), including package discovery, facade alias, config publishing and cached config. Laravel 12 FFI also passed [CI run 10](https://github.com/lakathekolla/bloodkit/actions/runs/52179228921).
 
 ```php
 use LakruoneX\Blood\Laravel\Blood;
