@@ -1,0 +1,48 @@
+name: Source prerelease
+on:
+  push:
+    branches: [main]
+    paths: [release/request.json]
+permissions:
+  contents: read
+concurrency:
+  group: source-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+  release:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate version and publish source prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(python3 - <<'PY'
+          import json,re
+          with open("release/request.json") as f:
+              obj=json.load(f)
+          tag=obj["tag"]
+          if not re.fullmatch(r"v0\.[0-9]+\.[0-9]+-alpha\.[0-9]+",tag):
+              raise SystemExit("Expected an experimental alpha tag")
+          print(tag)
+          PY
+          )
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "Tag already exists; refusing to move it."
+            exit 1
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BloodKit $tag — experimental source" --notes-file release/notes.md --prerelease --latest=false
