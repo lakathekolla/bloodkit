@@ -8,7 +8,7 @@ Goal: make Blood-powered native processing accessible through public, independen
 | --- | --- | --- |
 | 0.1 | Public source, MIT, upstream credits, PHP/FFI prototype and contributor docs | Completed (source only) |
 | 0.2 | Reusable ABI, checked buffers, reference parity, numeric/data processing modules | In progress |
-| 0.3 | Verified PHP and Laravel integration; Packagist release | Planned |
+| 0.3 | Verified PHP and Laravel integration; Packagist release | PHP-mode integration passed; registry pending |
 | 0.4 | Reproducible multi-platform native artifacts, verification and distribution | Planned |
 | 0.5 | Node.js/TypeScript SDK and npm release | Planned |
 | 0.6 | Python, Go, Rust, .NET, Ruby, Java, C/C++ SDKs/registries | Planned |

@@ -6,24 +6,29 @@ namespace LakruoneX\Blood;
 use LakruoneX\Blood\Drivers\FfiDriver;
 use LakruoneX\Blood\Drivers\NativeUnavailable;
 use LakruoneX\Blood\Drivers\PhpDriver;
+use LakruoneX\Blood\Drivers\WorkerDriver;
 
 final class Engine
 {
-    private FfiDriver|PhpDriver $driver;
+    private FfiDriver|PhpDriver|WorkerDriver $driver;
     private ?string $fallbackReason = null;
     private bool $auto;
 
-    public function __construct(string $driver = 'auto', ?string $library = null)
+    public function __construct(string $driver = 'auto', ?string $library = null, ?string $worker = null)
     {
         $this->auto = $driver === 'auto';
         if (PHP_INT_SIZE !== 8) {
             throw new \RuntimeException('Blood Core requires 64-bit PHP.');
         }
-        if (!in_array($driver, ['auto', 'ffi', 'php'], true)) {
-            throw new \InvalidArgumentException('Expected auto, ffi or php driver.');
+        if (!in_array($driver, ['auto', 'ffi', 'php', 'worker'], true)) {
+            throw new \InvalidArgumentException('Expected auto, ffi, php or worker driver.');
         }
         if ($driver === 'php') {
             $this->driver = new PhpDriver();
+            return;
+        }
+        if ($driver === 'worker') {
+            $this->driver = new WorkerDriver($worker ?? dirname(self::defaultLibrary()) . '/bloodkit-worker');
             return;
         }
         try {

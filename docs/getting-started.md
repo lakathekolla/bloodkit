@@ -22,7 +22,7 @@ composer require lakruonex/blood-core:@dev
 php artisan vendor:publish --tag=blood-config
 ```
 
-If Composer cannot infer the version, configure the path repository options.versions mapping for lakruonex/blood-core to 0.1.0. No Packagist release exists yet. Service provider discovery and facade are provided but not integration-tested in Laravel.
+If Composer cannot infer the version, configure the path repository options.versions mapping for lakruonex/blood-core to 0.1.0. No Packagist release exists yet. Composer installation is validated locally. Laravel 12.78.0 and 13.49.0 PHP-mode integration passed via [CI run 9](https://github.com/lakathekolla/bloodkit/actions/runs/52178913342), including package discovery, facade alias, config publishing and cached config.
 
 ```php
 use LakruoneX\Blood\Laravel\Blood;
@@ -30,6 +30,8 @@ Blood::sumAtLeast([10, -3, 20, 7], 10); // 30
 Blood::sumPackedInt32(pack('l*', 10, -3, 20, 7), 10); // 30
 ```
 
-Set BLOOD_DRIVER=php, auto or ffi in trusted environment config. BLOOD_LIBRARY may specify an administrator-controlled absolute path. Auto falls back when FFI initialization fails. Explicit ffi throws NativeUnavailable. Avoid globally enabling FFI on shared hosts. See [security](../SECURITY.md).
+Set BLOOD_DRIVER=php, auto, ffi or worker in trusted environment config. BLOOD_LIBRARY may specify an administrator-controlled absolute path. Auto falls back when FFI initialization fails. Explicit ffi throws NativeUnavailable. Avoid globally enabling FFI on shared hosts. See [security](../SECURITY.md).
 
 Troubleshooting: ensure Blood and Clang are in PATH; build on your target architecture; check PHP_INT_SIZE == 8 and extension_loaded('FFI'); for CLI tests enable FFI with -d ffi.enable=true; inspect fallbackReason(). Never download unknown shared libraries.
+
+For optional isolated worker mode, run sh bin/build-worker.sh after the native build, then configure BLOOD_WORKER as a trusted absolute executable path. See [worker](worker.md).

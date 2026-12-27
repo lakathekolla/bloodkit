@@ -18,4 +18,4 @@ Keep documentation with code. Track compatibility, ABI changes, version pins and
 
 ## Integration testing
 
-Use sh bin/test-laravel.sh '^12.0' (or '^13.0') for a disposable real Laravel application. The script installs the local Composer package as a copy and checks discovery, singleton, config, facade aliases, sum/count and cached configuration under PHP fallback. It requires Composer, PHP 8.4 and network access to dependencies. CI runs both versions. Local dependency downloads were blocked by the execution environment; check CI results before claiming support.
+Use sh bin/test-laravel.sh '^12.0' (or '^13.0') for a disposable real Laravel application. The script installs the local Composer package as a copy and checks discovery, singleton, config, facade aliases, sum/count and cached configuration under PHP fallback. It requires Composer, PHP 8.4 and network access to dependencies. CI runs both versions. Local Laravel dependency downloads were blocked, but [GitHub Actions run 9](https://github.com/lakathekolla/bloodkit/actions/runs/52178913342) verified Laravel 12.78.0 and 13.49.0 in PHP mode, including cached config.

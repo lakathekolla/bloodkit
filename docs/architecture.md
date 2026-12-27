@@ -8,4 +8,4 @@ Future ecosystem bindings should share documented versioned ABI semantics rather
 
 See [ABI contract](abi.md) for symbol signatures, versioning, safety and compatibility.
 
-A separate one-operation process, [bloodkit-worker](worker.md), accepts bounded little-endian data and returns a decimal result. Its process boundary isolates a native crash from a supervising caller, but it is not a security sandbox or an integrated PHP driver.
+A separate one-operation process, [bloodkit-worker](worker.md), accepts bounded little-endian data and returns a decimal result. Its process boundary isolates a native crash from a supervising caller, but it is not a security sandbox. PHP Engine supports explicit worker mode through WorkerDriver; auto remains PHP/FFI only.

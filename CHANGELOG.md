@@ -6,7 +6,8 @@
 - Add standalone C ABI tests, expanded fallback/validation/randomized tests and count benchmark.
 
 - Add bounded one-shot native worker CLI, correctness and invalid-input tests, measured process latency.
-- Add real Laravel 12/13 integration CI and validate Composer installation locally.
+- Add real Laravel 12/13 integration CI (both passed) and validate Composer installation locally.
+- Add opt-in process-isolated PHP worker backend with timeout and protocol validation.
 
 ## 0.1.0 (prototype; source only)
 - PHP engine with auto, php and ffi modes.

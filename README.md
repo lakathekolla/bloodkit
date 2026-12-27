@@ -37,7 +37,7 @@ echo $engine->countAtLeast([10, -3, 20, 7], 10); // 2 (unreleased 0.2 source)
 
 Auto mode keeps normal PHP arrays in PHP and uses native FFI for already-packed buffers when available. The initial Linux benchmark found approximately 10.88x faster packed-buffer processing at 1 million items; array conversion made FFI slower (0.86x). See [benchmark methodology](docs/benchmarks.md) and raw measurements. These are not full-application speedups.
 
-**Pre-alpha dependency:** native crashes are not contained by PHP fallback. Do not use in production without security and platform validation. [Security guidance](SECURITY.md).
+**Pre-alpha dependency:** native FFI crashes are not contained by PHP fallback. The optional worker backend offers process isolation; see [worker](docs/worker.md). Do not use in production without security and platform validation. [Security guidance](SECURITY.md).
 
 ## Documentation
 

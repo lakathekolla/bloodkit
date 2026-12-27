@@ -14,7 +14,8 @@ final class BloodServiceProvider extends ServiceProvider
         $this->app->singleton(Engine::class, function ($app): Engine {
             return new Engine(
                 $app['config']->get('blood.driver', 'auto'),
-                $app['config']->get('blood.library')
+                $app['config']->get('blood.library'),
+                $app['config']->get('blood.worker')
             );
         });
     }
