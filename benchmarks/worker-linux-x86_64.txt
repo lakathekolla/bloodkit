@@ -1,0 +1,10 @@
+Linux x86_64
+model name	: AMD EPYC 9V74 80-Core Processor
+blood 0.0.25 (store vintage #e480e909)
+15 runs, includes process launch and input transfer; excludes packing.
+   1000 items | sum   | median    1.177 ms
+   1000 items | count | median    0.922 ms
+ 100000 items | sum   | median    2.686 ms
+ 100000 items | count | median    2.328 ms
+1000000 items | sum   | median   22.438 ms
+1000000 items | count | median   17.061 ms

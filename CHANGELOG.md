@@ -5,6 +5,9 @@
 - Keep original ABI v1 sum compatible; auto count falls back when the count symbol is absent.
 - Add standalone C ABI tests, expanded fallback/validation/randomized tests and count benchmark.
 
+- Add bounded one-shot native worker CLI, correctness and invalid-input tests, measured process latency.
+- Add real Laravel 12/13 integration CI and validate Composer installation locally.
+
 ## 0.1.0 (prototype; source only)
 - PHP engine with auto, php and ffi modes.
 - Signed int32 filtered sums for arrays and native-endian packed buffers.

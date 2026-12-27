@@ -15,3 +15,7 @@ The independent C ABI smoke test uses the generated C header to verify version, 
 
 The PHP test harness verifies fallback, strict native failure, fixed inputs, invalid inputs and deterministic randomized parity. Strict mode must fail if native initialization is unavailable. Add regression tests for changes; do not rely on benchmarks for correctness. Verify new APIs on both drivers and include input/output examples and error semantics in docs/api.md.
 Keep documentation with code. Track compatibility, ABI changes, version pins and changelog; review upstream notices before changing versions. For a release, verify clean builds, test supported runtimes, review dependencies, document limitations and obtain maintainer approval before publishing.
+
+## Integration testing
+
+Use sh bin/test-laravel.sh '^12.0' (or '^13.0') for a disposable real Laravel application. The script installs the local Composer package as a copy and checks discovery, singleton, config, facade aliases, sum/count and cached configuration under PHP fallback. It requires Composer, PHP 8.4 and network access to dependencies. CI runs both versions. Local dependency downloads were blocked by the execution environment; check CI results before claiming support.
